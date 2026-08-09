@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+img {
+    border: none !important;
+    box-shadow: none !important;
+}
+
 /* scaling */
 @media (max-width: 900px) {
 
@@ -231,8 +236,6 @@ main {
 
     object-fit: cover;
 
-    border: 2px solid #111;
-
     opacity: 0.45;
 
     cursor: pointer;
@@ -270,8 +273,6 @@ main {
     display: block;
 
     object-fit: contain;
-
-    border: 2px solid #111;
 
     background: white;
 }
@@ -361,8 +362,6 @@ main {
 .bio-hero img {
     width: 250px;
     height: auto;
-
-    border: 2px solid black;
 }
 
 .bio-section,
@@ -411,7 +410,6 @@ padding: 3rem;
 width: 100%;
 aspect-ratio: 1 / 1;
 object-fit: cover;
-border: 2px solid black;
 cursor: pointer;
 }
 
@@ -455,8 +453,6 @@ padding: 1rem;
 .modal-main img {
 max-width: 100%;
 max-height: 70%;
-
-border: 2px solid black;
 }
 
 /* smaller images */
@@ -471,7 +467,6 @@ margin-top: 1rem;
 width: 65px;
 height: 100px;
 
-border: 1px solid black;
 cursor: pointer;
 }
 
