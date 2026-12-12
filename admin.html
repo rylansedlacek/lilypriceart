@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Artwork Admin</title>
+    <title>edit stuff .com</title>
 
     <style>
         body {
@@ -108,17 +108,17 @@
     <h1>Artwork Admin</h1>
 
     <div class="admin-panel">
-        <h2>Admin Access</h2>
+        <h2>login</h2>
 
         <input
             type="password"
             id="adminToken"
-            placeholder="Enter admin token"
+            placeholder="password"
             autocomplete="current-password"
         >
 
         <button onclick="saveToken()">
-            Connect
+            load existing 
         </button>
     </div>
 
@@ -176,17 +176,17 @@
 
     <p id="status"></p>
 
-    <h2 class="section-heading">Manage Existing Uploads</h2>
+    <h2 class="section-heading">Manage Existing </h2>
 
     <div class="admin-panel">
 
         <button onclick="loadItems()">
-            Refresh Uploads
+            Refresh
         </button>
 
         <h3>Carousel</h3>
         <div id="carousel-list">
-            Connect to load uploads.
+            login to view
         </div>
 
         <h3>Artwork</h3>
@@ -215,7 +215,7 @@ function saveToken() {
         document.getElementById("adminToken").value.trim();
 
     if (!adminToken) {
-        alert("Enter your admin token.");
+        alert("please enter password");
         return;
     }
 
@@ -227,9 +227,7 @@ function saveToken() {
     loadItems();
 }
 
-// ---------------------------------
-// API REQUEST HELPER
-// ---------------------------------
+//login func
 
 async function apiRequest(url, options = {}) {
 
@@ -254,9 +252,8 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
-// ---------------------------------
-// UPLOAD
-// ---------------------------------
+// upload images
+
 
 const form =
     document.getElementById("upload-form");
@@ -266,7 +263,7 @@ form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     if (!adminToken) {
-        alert("Connect using your admin token first.");
+        alert("password needed");
         return;
     }
 
@@ -274,7 +271,7 @@ form.addEventListener("submit", async (e) => {
         document.getElementById("main").files[0];
 
     if (!mainFile) {
-        alert("Please select a main image.");
+        alert("please select a main image");
         return;
     }
 
@@ -344,9 +341,7 @@ form.addEventListener("submit", async (e) => {
 
 });
 
-// ---------------------------------
-// LOAD EXISTING UPLOADS
-// ---------------------------------
+// load existing 
 
 async function loadItems() {
 
@@ -372,9 +367,7 @@ async function loadItems() {
     }
 }
 
-// ---------------------------------
-// RENDER CAROUSEL
-// ---------------------------------
+// carosuel render
 
 function renderCarousel(items) {
 
@@ -404,9 +397,7 @@ function renderCarousel(items) {
     });
 }
 
-// ---------------------------------
-// RENDER ARTWORK
-// ---------------------------------
+// artwork render this is cool
 
 function renderArtwork(items) {
 
@@ -436,9 +427,7 @@ function renderArtwork(items) {
     });
 }
 
-// ---------------------------------
-// CREATE ITEM ELEMENT
-// ---------------------------------
+// was awful 
 
 function createItemElement(
     item,
@@ -495,9 +484,7 @@ function createItemElement(
     return wrapper;
 }
 
-// ---------------------------------
-// DELETE ITEM
-// ---------------------------------
+// delete!
 
 async function deleteItem(
     type,
@@ -540,9 +527,7 @@ async function deleteItem(
     }
 }
 
-// ---------------------------------
-// INITIAL LOAD
-// ---------------------------------
+// grab it now 
 
 if (adminToken) {
     loadItems();
